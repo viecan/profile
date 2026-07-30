@@ -136,11 +136,19 @@
   .exp-date{font-family:var(--mono);font-size:12px;color:var(--gray-400);white-space:nowrap;}
   .exp-bullets{margin:10px 0 14px;padding-left:18px;color:var(--gray-600);font-size:14.5px;line-height:1.65;}
   .exp-bullets li{margin-bottom:6px;}
-  .exp-badge{
-    display:inline-flex;align-items:center;gap:7px;background:var(--blue-50);border:1px solid var(--blue-100);
-    border-radius:999px;padding:6px 14px;font-family:var(--mono);font-size:12.5px;color:var(--blue-700);font-weight:500;
+  .exp-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+  .exp-stat{
+    background:var(--blue-50);border:1px solid var(--blue-100);border-radius:10px;
+    padding:10px 16px;min-width:104px;
   }
-  .exp-badge .dotb{width:6px;height:6px;border-radius:50%;background:var(--blue-500);}
+  .exp-stat .num{font-family:var(--mono);font-weight:600;font-size:19px;color:var(--navy);letter-spacing:-0.01em;display:block;}
+  .exp-stat .lbl{font-size:11.5px;color:var(--gray-600);margin-top:2px;}
+  .exp-achievements{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .achv-chip{
+    display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:6px 13px 6px 10px;font-size:12.5px;color:var(--gray-600);font-weight:500;
+  }
+  .achv-chip svg{width:13px;height:13px;color:var(--blue-500);flex-shrink:0;}
 
   /* ---------- SKILLS ---------- */
   .skill-panel{
@@ -198,6 +206,18 @@
   }
   .tt-arc-track{position:absolute;bottom:14px;left:10px;right:10px;height:1px;background:repeating-linear-gradient(90deg,var(--blue-200) 0 6px, transparent 6px 12px);}
 
+  .hobby-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px;}
+  @media (max-width:760px){.hobby-grid{grid-template-columns:1fr;}}
+  .hobby-card{
+    display:flex;align-items:flex-start;gap:14px;border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;background:#fff;transition:box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+  }
+  .hobby-card:hover{box-shadow:0 14px 28px -16px rgba(11,42,66,0.2);transform:translateY(-3px);border-color:var(--blue-300);}
+  .hobby-icon{width:26px;height:26px;flex-shrink:0;color:var(--blue-500);margin-top:2px;}
+  .hobby-name{font-family:var(--disp);font-weight:600;font-size:16px;color:var(--navy);}
+  .hobby-desc{font-size:12.5px;color:var(--gray-600);margin-top:3px;line-height:1.45;}
+  .hobby-text{display:flex;flex-direction:column;}
+
   /* ---------- FOOTER ---------- */
   footer{border-top:1px solid var(--line);padding:44px 0 60px;}
   .foot-flex{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;}
@@ -214,11 +234,10 @@
   <div class="wrap">
     <a href="#" class="brand"><span class="dot"></span>Viet Nguyen</a>
     <div class="navlinks">
-      <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#education">Education</a>
-      <a href="#offtheclock">Table Tennis</a>
+      <a href="#offtheclock">Hobbies</a>
     </div>
   </div>
 </nav>
@@ -227,10 +246,10 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">Analytics &amp; BI Leader — CIBC, Toronto</div>
+      <div class="eyebrow">Analytics, MarTech &amp; BI Leader — CIBC, Toronto</div>
       <h1 class="name">Viet Nguyen</h1>
-      <p class="role-line">I build the <strong>measurement frameworks</strong> that turn scattered clicks and campaigns into a clear trend line for senior leadership — then bring that same read on pace and placement to the <strong>table tennis</strong> table.</p>
-      <div class="cta-row">
+      <p class="role-line">I build BI &amp; MarTech architecture, develop measurement frameworks, and turn data into meaningful insights that help senior leaders make informed decisions. Outside of work, I'm an advanced table tennis player, and I bring the same focus, discipline, and drive for continuous improvement from the sport into everything I do.</p>
+      <div class="cta-row" style="margin-top:22px;">
         <a class="btn btn-primary" href="#experience">View my experience</a>
       </div>
     </div>
@@ -248,47 +267,34 @@
   </svg>
 </div>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="kicker">Summary</div>
-      <h2>Reading the data, calling the shot</h2>
-    </div>
-    <div class="about-card reveal">
-      Analytics and BI leader with hands-on experience building measurement frameworks, standardizing enterprise reporting, and transforming complex data into actionable insight for senior leadership. I partner across marketing, product, and enterprise analytics teams to define data strategy, deliver scalable solutions, and drive measurable business improvement — with a steady focus on practical adoption of new tools and methods across the team.
-    </div>
-  </div>
-</section>
-
-<div class="divider" aria-hidden="true">
-  <svg viewBox="0 0 1080 46" preserveAspectRatio="none">
-    <path d="M0,23 Q135,43 270,23 T540,23 T810,23 T1080,23" fill="none" stroke="#dfeaf3" stroke-width="1.5" stroke-dasharray="1 9" stroke-linecap="round"/>
-  </svg>
-</div>
-
 <!-- EXPERIENCE -->
 <section id="experience" class="bg-soft">
   <div class="wrap">
     <div class="section-head reveal">
       <div class="kicker">Match history</div>
       <h2>Work experience</h2>
-      <p class="section-desc">Four roles, one throughline: build the measurement, ship the automation, and put the number in front of the right executive at the right time.</p>
+      <p class="section-desc" style="font-style:italic;">My career has been defined by connecting strategy, technology, and analytics. Whether building measurement frameworks, implementing MarTech solutions, or automating executive reporting, I enjoy creating systems that simplify complexity and enable stakeholders to make better decisions.</p>
     </div>
 
     <div class="timeline">
       <div class="exp reveal">
         <div class="exp-head">
-          <div><span class="exp-role">Manager, Digital Analytics</span> &nbsp;<span class="exp-org">CIBC</span></div>
+          <div><span class="exp-role">Manager, Analytics - Comms &amp; Digital Marketing</span> &nbsp;<span class="exp-org">CIBC</span></div>
           <div class="exp-date">Mar 2024 — Present</div>
         </div>
         <ul class="exp-bullets">
-          <li>Analytics lead for the D2D business line, reporting to the executive director and building measurement frameworks that inform digital strategy and investment decisions.</li>
+          <li>Lead analytics &amp; reporting for Wealth Marketing team, building measurement frameworks that inform digital strategy and investment decisions.</li>
+          <li>Analyzed large customer datasets to help the product team build business cases, contributing to more than $22M in annual savings by accelerating customer adoption of digital platforms.</li>
           <li>Create executive-level presentations connecting performance trends to business goals and investment strategy.</li>
           <li>Use Alteryx, SAS, SQL, and Power BI to analyze large-scale datasets and identify automation and optimization opportunities.</li>
           <li>Build automated Power BI dashboards, giving stakeholders real-time access to performance insight.</li>
         </ul>
-        <span class="exp-badge"><span class="dotb"></span>$22M+ annual cost savings</span>
+        <div class="exp-stats">
+          <div class="exp-stat"><span class="num">$22M+</span><span class="lbl">annual cost savings</span></div>
+        </div>
+        <div class="exp-achievements">
+          <span class="achv-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Automated real-time Power BI reporting for senior stakeholders</span>
+        </div>
       </div>
 
       <div class="exp reveal">
@@ -302,7 +308,13 @@
           <li>Built a data activation and segmentation roadmap for targeting, personalization, and campaign effectiveness.</li>
           <li>Mentored two analysts on data prep, quality validation, and BI integrations.</li>
         </ul>
-        <span class="exp-badge"><span class="dotb"></span>30% YoY growth · ~55% engagement lift</span>
+        <div class="exp-stats">
+          <div class="exp-stat"><span class="num">30%</span><span class="lbl">YoY growth</span></div>
+          <div class="exp-stat"><span class="num">~55%</span><span class="lbl">engagement lift</span></div>
+        </div>
+        <div class="exp-achievements">
+          <span class="achv-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Built audience segmentation and personalization capabilities, with BI integration and enablement</span>
+        </div>
       </div>
 
       <div class="exp reveal">
@@ -316,7 +328,13 @@
           <li>Reduced CPA by 45% while driving 35,600+ conversions, contributing to a record quarter for new customers.</li>
           <li>Documented and trained the team on new tool onboarding; maintained media partner relationships.</li>
         </ul>
-        <span class="exp-badge"><span class="dotb"></span>45% lower CPA · 35,600+ conversions</span>
+        <div class="exp-stats">
+          <div class="exp-stat"><span class="num">45%</span><span class="lbl">CPA reduction</span></div>
+          <div class="exp-stat"><span class="num">35.6K+</span><span class="lbl">conversions driven</span></div>
+        </div>
+        <div class="exp-achievements">
+          <span class="achv-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Record quarter for new customer acquisitions, Q4 2022</span>
+        </div>
       </div>
 
       <div class="exp reveal">
@@ -328,6 +346,9 @@
           <li>Managed end-to-end marketing operations: tracking implementation, campaign execution, and reporting.</li>
           <li>Built ad-hoc reports, dashboards, and campaign pacing tools aligned to stakeholder KPIs.</li>
         </ul>
+        <div class="exp-achievements">
+          <span class="achv-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Campaign pacing tools adopted across marketing operations</span>
+        </div>
       </div>
     </div>
   </div>
@@ -352,20 +373,22 @@
           <div class="skill-cat-title">Query &amp; Compute</div>
           <div class="chip-row">
             <span class="chip">SQL</span><span class="chip">BigQuery</span><span class="chip">Python</span>
-            <span class="chip">SAS</span><span class="chip">Alteryx</span>
+            <span class="chip">SAS</span><span class="chip">HTML</span><span class="chip">JavaScript</span>
           </div>
         </div>
         <div>
           <div class="skill-cat-title">Visualization &amp; Reporting</div>
           <div class="chip-row">
             <span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Data Studio</span>
-            <span class="chip">MS Excel</span>
+            <span class="chip">MS Excel</span><span class="chip">Alteryx</span>
           </div>
         </div>
         <div>
           <div class="skill-cat-title">Marketing &amp; CRM</div>
           <div class="chip-row">
             <span class="chip">Adobe Analytics</span><span class="chip">Salesforce Marketing Cloud</span>
+            <span class="chip">Google Analytics</span><span class="chip">Adobe Target</span>
+            <span class="chip">Adobe Launch</span><span class="chip">Google Tag Manager</span>
           </div>
         </div>
       </div>
@@ -417,18 +440,18 @@
   </div>
 </section>
 
-<!-- OFF THE CLOCK / TABLE TENNIS -->
+<!-- OFF THE CLOCK / HOBBIES -->
 <section id="offtheclock">
   <div class="wrap">
     <div class="tt-section reveal">
       <div class="tt-flex">
         <div class="tt-copy">
           <div class="kicker">Off the clock</div>
-          <h2 style="margin-bottom:12px;">Same eye for the data, now on the table</h2>
-          <p>Outside of analytics, I play table tennis — reading spin, pace, and placement the way I read a dashboard: looking for the pattern before the point is over. I coach beginners and kids, and keep a running log of drills, technique, and match footage on my table tennis site.</p>
+          <h2 style="margin-bottom:12px;">Table tennis</h2>
+          <p>The same curiosity that drives my analytics work fuels my passion for table tennis. I analyze spin, speed, and strategy the way I analyze data, finding patterns, adjusting quickly, and constantly improving. Beyond playing competitively, I coach beginners and kids while building a knowledge hub to share drills, techniques, and match insights.</p>
           <div class="cta-row" style="margin-top:18px;">
             <a class="btn btn-primary" href="https://ponghome.com" target="_blank" rel="noopener">
-              Explore ponghome.com
+              Explore my passion project - Pong Home
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </a>
           </div>
@@ -436,6 +459,44 @@
         <div class="tt-ball-anim" aria-hidden="true">
           <div class="tt-arc-track"></div>
           <div class="bounce-ball"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hobby-grid">
+      <div class="hobby-card reveal">
+        <svg class="hobby-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+        <div class="hobby-text">
+          <div class="hobby-name">Learning languages</div>
+          <div class="hobby-desc">Spanish, Japanese, Vietnamese, and English.</div>
+        </div>
+      </div>
+      <div class="hobby-card reveal">
+        <svg class="hobby-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 18c1.5 1.3 3 1.3 4.5 0s3-1.3 4.5 0 3 1.3 4.5 0 3-1.3 4.5 0M2 13c1.5 1.3 3 1.3 4.5 0s3-1.3 4.5 0 3 1.3 4.5 0 3-1.3 4.5 0M13 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM5 8l3-3"/></svg>
+        <div class="hobby-text">
+          <div class="hobby-name">Swimming</div>
+          <div class="hobby-desc">Breaststroke, freestyle, backstroke, and butterfly (working on it).</div>
+        </div>
+      </div>
+      <div class="hobby-card reveal">
+        <svg class="hobby-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M8 22h8M9 14c-3 0-5-2-5-6 0-1 4-4 4-4h8s4 3 4 4c0 4-2 6-5 6M6 22c1-3 3-4 6-4s5 1 6 4"/></svg>
+        <div class="hobby-text">
+          <div class="hobby-name">Chess</div>
+          <div class="hobby-desc">Blitz chess and bullet chess.</div>
+        </div>
+      </div>
+      <div class="hobby-card reveal">
+        <svg class="hobby-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 16l20-8-8 20-3-9-9-3z"/></svg>
+        <div class="hobby-text">
+          <div class="hobby-name">Travelling</div>
+          <div class="hobby-desc">40+ countries — favourites are Iceland, Scotland, and Japan. Lived in Vietnam and Spain, now based in Canada.</div>
+        </div>
+      </div>
+      <div class="hobby-card reveal">
+        <svg class="hobby-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9l-4 4 4 4M16 9l4 4-4 4M13 5l-2 14"/></svg>
+        <div class="hobby-text">
+          <div class="hobby-name">Product development &amp; AI</div>
+          <div class="hobby-desc">I love building digital products, and exploring how AI can be integrated to make them better.</div>
         </div>
       </div>
     </div>
@@ -453,7 +514,6 @@
       <div><a href="mailto:vietnguyen.bka@gmail.com">vietnguyen.bka@gmail.com</a></div>
       <div>(437) 244-1309</div>
       <div><a href="https://linkedin.com/in/vietng/" target="_blank" rel="noopener">linkedin.com/in/vietng</a></div>
-      <div><a href="https://ponghome.com" target="_blank" rel="noopener">ponghome.com</a></div>
     </div>
   </div>
   <div class="wrap foot-note">Built as a living profile — data by day, rallies by evening.</div>
