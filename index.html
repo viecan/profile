@@ -180,15 +180,15 @@
     }
     .section { padding: 70px 0; }
     .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 30px;
-      margin-bottom: 27px;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: 11px;
+      margin-bottom: 26px;
     }
     .section-kicker { margin-bottom: 9px; color: var(--green); font: 500 11px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
     h2 { margin-bottom: 0; font: 700 clamp(31px, 3.6vw, 41px)/1.1 var(--display); letter-spacing: -.055em; }
-    .section-intro { max-width: 430px; margin: 0 0 2px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+    .section-intro { max-width: 680px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
 
     .expertise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .expertise-card {
@@ -206,24 +206,27 @@
 
     .agent-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .agent-card {
+      display: flex;
+      flex-direction: column;
       padding: 23px;
       border: 1px solid var(--line);
       border-radius: 15px;
       background: rgba(255,255,255,.62);
     }
-    .agent-card-head { display: flex; align-items: center; gap: 13px; margin-bottom: 19px; }
+    .agent-card-head { display: flex; min-height: 42px; align-items: center; gap: 13px; margin-bottom: 19px; }
     .agent-emoji { font-size: 26px; line-height: 1; }
     .agent-type { color: var(--green); font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
     .agent-card h3 { margin: 0 0 9px; font: 700 23px var(--display); letter-spacing: -.045em; }
-    .agent-card p { margin-bottom: 17px; color: var(--muted); font-size: 15px; line-height: 1.58; }
+    .agent-card p { flex: 1; margin-bottom: 17px; color: var(--muted); font-size: 15px; line-height: 1.58; }
     .agent-tags, .agent-tools { display: flex; flex-wrap: wrap; gap: 7px; }
     .agent-tag { padding: 7px 10px; border: 1px solid #dbe3da; border-radius: 999px; color: #53635a; font: 400 11px var(--mono); }
-    .agent-detail { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 14px; margin-top: 14px; }
+    .agent-detail { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 16px; margin-top: 16px; }
     .agent-message {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      justify-content: center;
+      justify-content: flex-start;
+      align-self: stretch;
       padding: 25px;
       border-radius: 15px;
       background: #20352a;
@@ -234,7 +237,7 @@
     .agent-message p { margin-bottom: 18px; color: #c7d4c9; font-size: 15px; line-height: 1.58; }
     .agent-tools-label { margin-bottom: 9px; color: #c5d5c8; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
     .agent-tool { padding: 8px 10px; border: 1px solid #52675a; border-radius: 7px; color: #e4ebe4; font: 400 12px var(--mono); }
-    .agent-diagram { justify-self: center; align-self: center; width: 100%; max-width: 600px; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 15px; background: #fff; }
+    .agent-diagram { justify-self: stretch; align-self: stretch; width: 100%; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 15px; background: #fff; }
     .agent-diagram svg { display: block; width: 100%; height: auto; font-family: var(--body); }
     .agent-diagram .flow-line { fill: none; stroke: #426273; stroke-width: 3; }
     .agent-diagram .flow-label { fill: #426273; font: 500 15px var(--mono); }
@@ -303,7 +306,7 @@
       .hero-copy { font-size: 16px; line-height: 1.6; }
       .hero-photo-ring { width: min(100%, 270px); }
       .section { padding: 52px 0; }
-      .section-heading { align-items: flex-start; flex-direction: column; gap: 11px; margin-bottom: 22px; }
+      .section-heading { gap: 10px; margin-bottom: 21px; }
       .section-intro { font-size: 15px; line-height: 1.55; }
       .expertise-grid, .agent-grid, .agent-detail, .tool-categories { grid-template-columns: 1fr; }
       .expertise-card { min-height: auto; }
