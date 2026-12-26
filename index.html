@@ -278,6 +278,12 @@
       font: 400 12px var(--mono);
     }
 
+    @media (min-width: 851px) {
+      #expertise .section-intro { margin-bottom: 20px; }
+      .agent-detail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .agent-diagram { grid-column: span 2; }
+    }
+
     @media (max-width: 850px) {
       .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); gap: 35px; }
       .expertise-grid { grid-template-columns: 1fr 1fr; }
