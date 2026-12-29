@@ -128,20 +128,16 @@
     .hero-photo-wrap { display: grid; justify-items: center; gap: 17px; margin: 0; }
     .hero-photo-ring {
       position: relative;
-      width: min(100%, 320px);
-      aspect-ratio: 1;
-      padding: 11px;
+      width: 320px;
+      height: 320px;
+      aspect-ratio: 1 / 1;
+      flex: 0 0 320px;
+      overflow: hidden;
+      padding: 10px;
       border: 1px solid #dfe8de;
       border-radius: 50%;
       background: linear-gradient(145deg, #e4efe3, #fff 62%);
       box-shadow: 0 24px 60px -34px rgba(28, 63, 43, .38);
-    }
-    .hero-photo-ring::before {
-      position: absolute;
-      inset: -9px;
-      border: 1px solid #cbd9cb;
-      border-radius: 50%;
-      content: "";
     }
     .hero-photo {
       display: block;
@@ -282,7 +278,7 @@
       .hero-grid { grid-template-columns: 1fr; gap: 28px; }
       h1 { font-size: clamp(42px, 10vw, 56px); }
       .hero-copy { font-size: 16px; line-height: 1.6; }
-      .hero-photo-ring { width: min(100%, 270px); }
+      .hero-photo-ring { width: 270px; height: 270px; flex-basis: 270px; }
       .section { padding: 52px 0; }
       .section-heading { gap: 10px; margin-bottom: 21px; }
       .section-intro { font-size: 15px; line-height: 1.55; }
